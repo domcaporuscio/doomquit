@@ -300,7 +300,7 @@ document.querySelectorAll("form.wl").forEach((f, n) => {
           { email, device },
         );
       msg.textContent =
-        "You're on the list. We'll email you when it's back in stock.";
+        "You're on the list. We'll email you when it's in stock.";
       f.reset();
     } catch {
       msg.textContent = "Something went wrong. Try again in a moment.";

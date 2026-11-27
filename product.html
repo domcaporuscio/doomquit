@@ -49,11 +49,7 @@
       </div>
       <div>
         <h1 style="font-size: clamp(2.2rem, 5vw, 3.4rem)">doomquit</h1>
-        <p class="price">
-          $13.99
-          <span class="stock" style="font-size: 1rem; font-family: inherit"
-            >Out of stock</span
-          >
+        
         </p>
         <p>
           Anti-scroll sandpaper screen protector. It'll get your fingertips nice
@@ -69,11 +65,177 @@
             four dust stickers
           </li>
         </ul>
+        <p class="price">
+          $17.99
+          <!-- ===== doomquit Buy section (Square checkout) =====
+     Paste this where the "Out of stock" text and waitlist form are on product.html.
+     It shows a type-ahead phone list, then sends the buyer to that model's
+     $17.99 Square checkout (free shipping). -->
+<div id="dq-buy" class="dq-buy">
+  <label for="dq-model" class="dq-label">Your phone model</label>
+  <input id="dq-model" class="dq-input" list="dq-models" autocomplete="off"
+         placeholder="Start typing, e.g. iPhone 16 Pro" />
+  <datalist id="dq-models"></datalist>
+  <button id="dq-buy-btn" class="dq-btn" type="button" disabled>Pick your phone to buy</button>
+  <p id="dq-msg" class="dq-msg" role="status" aria-live="polite"></p>
+</div>
+
+<style>
+  .dq-buy { display:flex; flex-direction:column; gap:10px; max-width:360px; margin:16px 0; }
+  .dq-label { font-weight:600; }
+  .dq-input { padding:12px 14px; font-size:16px; border:1px solid #bbb; border-radius:8px; }
+  .dq-btn { padding:14px 20px; font-size:16px; font-weight:600; border:0; border-radius:8px;
+            background:#111; color:#fff; cursor:pointer; }
+  .dq-btn:disabled { background:#999; cursor:not-allowed; }
+  .dq-msg { min-height:1.2em; margin:0; font-size:14px; color:#b00020; }
+</style>
+
+<script>
+(function () {
+  // Square checkout link for each phone model. Keys match your DEVICES list exactly.
+  var DOOMQUIT_LINKS = {
+  "iPhone 5": "https://square.link/u/qMImoUkb",
+  "iPhone 5C": "https://square.link/u/12t2CtX0",
+  "iPhone 5S": "https://square.link/u/Yr16MdTt",
+  "iPhone SE (1st gen)": "https://square.link/u/9if9JlCu",
+  "iPhone 6": "https://square.link/u/rLsAoikW",
+  "iPhone 6 Plus": "https://square.link/u/N1D1FvZo",
+  "iPhone 6s": "https://square.link/u/TPevs8QA",
+  "iPhone 6s Plus": "https://square.link/u/E7Qs1EDF",
+  "iPhone 7": "https://square.link/u/dC4vqyT8",
+  "iPhone 7 Plus": "https://square.link/u/GKqcBDuQ",
+  "iPhone 8": "https://square.link/u/SI3D5iTF",
+  "iPhone 8 Plus": "https://square.link/u/tnintPfd",
+  "iPhone X": "https://square.link/u/xQoUOf4g",
+  "iPhone XR": "https://square.link/u/YC1C0eiX",
+  "iPhone XS": "https://square.link/u/2g9xflnl",
+  "iPhone XS Max": "https://square.link/u/xyBtak2Y",
+  "iPhone 11": "https://square.link/u/Rh32ieIv",
+  "iPhone 11 Pro": "https://square.link/u/XO7DB6rp",
+  "iPhone 11 Pro Max": "https://square.link/u/ja0Yu3ds",
+  "iPhone SE (2nd gen)": "https://square.link/u/7V32SuCx",
+  "iPhone 12 mini": "https://square.link/u/7otIpAxe",
+  "iPhone 12": "https://square.link/u/EaDlpmRj",
+  "iPhone 12 Pro": "https://square.link/u/UkJGXqnu",
+  "iPhone 12 Pro Max": "https://square.link/u/5HsClya6",
+  "iPhone 13 mini": "https://square.link/u/SQcdsJ5s",
+  "iPhone 13": "https://square.link/u/IEOfghBi",
+  "iPhone 13 Pro": "https://square.link/u/gatkdsl8",
+  "iPhone 13 Pro Max": "https://square.link/u/lSHZclrN",
+  "iPhone SE (3rd gen)": "https://square.link/u/AOnssCp7",
+  "iPhone 14": "https://square.link/u/C4Mw4ll4",
+  "iPhone 14 Plus": "https://square.link/u/NbaqoxqQ",
+  "iPhone 14 Pro": "https://square.link/u/SINO31p8",
+  "iPhone 14 Pro Max": "https://square.link/u/B94Bt6Kt",
+  "iPhone 15": "https://square.link/u/72Mgiidl",
+  "iPhone 15 Plus": "https://square.link/u/umVRO5Ns",
+  "iPhone 15 Pro": "https://square.link/u/faNmSCd0",
+  "iPhone 15 Pro Max": "https://square.link/u/IJrE4zKE",
+  "iPhone 16": "https://square.link/u/AQTyiXsE",
+  "iPhone 16 Plus": "https://square.link/u/z0wzNNb1",
+  "iPhone 16 Pro": "https://square.link/u/mW3sYm3v",
+  "iPhone 16 Pro Max": "https://square.link/u/OZ9yB7HW",
+  "iPhone 16e": "https://square.link/u/LX21iwbU",
+  "iPhone 17": "https://square.link/u/yTo2dCBQ",
+  "iPhone 17 Pro": "https://square.link/u/tt2MCXB1",
+  "iPhone 17 Pro Max": "https://square.link/u/iehzCknb",
+  "iPhone Air": "https://square.link/u/XkU4y8yA",
+  "Samsung Galaxy S20": "https://square.link/u/oNyc3USq",
+  "Samsung Galaxy S20+": "https://square.link/u/lEGMEgL9",
+  "Samsung Galaxy S20 Ultra": "https://square.link/u/3fw8Ccjs",
+  "Samsung Galaxy S21": "https://square.link/u/t65RTpLj",
+  "Samsung Galaxy S21+": "https://square.link/u/yuzQXiYL",
+  "Samsung Galaxy S21 Ultra": "https://square.link/u/qtwHEg15",
+  "Samsung Galaxy S22": "https://square.link/u/J6ImeCC7",
+  "Samsung Galaxy S22+": "https://square.link/u/91k4ex0t",
+  "Samsung Galaxy S22 Ultra": "https://square.link/u/ECVTjYfT",
+  "Samsung Galaxy S23": "https://square.link/u/Si0HEcBo",
+  "Samsung Galaxy S23+": "https://square.link/u/QSOHo6Nx",
+  "Samsung Galaxy S23 Ultra": "https://square.link/u/0smFBJPi",
+  "Samsung Galaxy S24": "https://square.link/u/Jmj7jPUR",
+  "Samsung Galaxy S24+": "https://square.link/u/EtJLkleP",
+  "Samsung Galaxy S24 Ultra": "https://square.link/u/qVkCV56h",
+  "Samsung Galaxy S25": "https://square.link/u/9sxnEl1q",
+  "Samsung Galaxy S25+": "https://square.link/u/HlpaiD98",
+  "Samsung Galaxy S25 Ultra": "https://square.link/u/DsYS3Tq9",
+  "Samsung Galaxy A15": "https://square.link/u/ndDMPEAk",
+  "Samsung Galaxy A25": "https://square.link/u/E4mcbpbo",
+  "Samsung Galaxy A35": "https://square.link/u/iQgItxZK",
+  "Samsung Galaxy A55": "https://square.link/u/rgULU6Oc",
+  "Samsung Galaxy Z Flip5": "https://square.link/u/o46Bm6Wm",
+  "Samsung Galaxy Z Flip6": "https://square.link/u/HXZ11ugn",
+  "Samsung Galaxy Z Fold5": "https://square.link/u/hgwB22yR",
+  "Samsung Galaxy Z Fold6": "https://square.link/u/wqYBrFit",
+  "Samsung Galaxy Note 20 Ultra": "https://square.link/u/CUi20qO3",
+  "Google Pixel 6": "https://square.link/u/HLq4jpW7",
+  "Google Pixel 6 Pro": "https://square.link/u/NdMdGUIT",
+  "Google Pixel 6a": "https://square.link/u/LtxDqVSV",
+  "Google Pixel 7": "https://square.link/u/myqYZwmt",
+  "Google Pixel 7 Pro": "https://square.link/u/rMKuOBH2",
+  "Google Pixel 7a": "https://square.link/u/TFnQZiSY",
+  "Google Pixel 8": "https://square.link/u/0agN8vPR",
+  "Google Pixel 8 Pro": "https://square.link/u/h8TG2xTv",
+  "Google Pixel 8a": "https://square.link/u/ErA2nvWC",
+  "Google Pixel 9": "https://square.link/u/S0XDGhc1",
+  "Google Pixel 9 Pro": "https://square.link/u/qQpSBUBJ",
+  "Google Pixel 9 Pro XL": "https://square.link/u/h3CIr2XL",
+  "Google Pixel 9a": "https://square.link/u/rrdyaIak",
+  "Google Pixel 10": "https://square.link/u/UDTH2b2X",
+  "Google Pixel 10 Pro": "https://square.link/u/iR3ejXpC",
+  "Google Pixel 10 Pro XL": "https://square.link/u/dJeoRtwj",
+  "OnePlus 9": "https://square.link/u/U6JGm3xK",
+  "OnePlus 10 Pro": "https://square.link/u/84v4mk3Q",
+  "OnePlus 11": "https://square.link/u/CajpkLtO",
+  "OnePlus 12": "https://square.link/u/2aA45ioP",
+  "OnePlus 13": "https://square.link/u/JNphi5tg",
+  "Motorola Moto G Power": "https://square.link/u/lCmQgw0m",
+  "Motorola Moto G Stylus": "https://square.link/u/L1fSVZhJ",
+  "Motorola Razr": "https://square.link/u/F7axtCQx",
+  "Motorola Edge": "https://square.link/u/jA0V9FvK",
+  "Xiaomi 13": "https://square.link/u/w1dhEUgr",
+  "Xiaomi 14": "https://square.link/u/5K6V1pjQ",
+  "Xiaomi 15": "https://square.link/u/USi0hAS7",
+  "Xiaomi Redmi Note 13": "https://square.link/u/PQgcVoEE"
+};
+
+  var input = document.getElementById("dq-model");
+  var list  = document.getElementById("dq-models");
+  var btn   = document.getElementById("dq-buy-btn");
+  var msg   = document.getElementById("dq-msg");
+
+  Object.keys(DOOMQUIT_LINKS).forEach(function (m) {
+    var o = document.createElement("option"); o.value = m; list.appendChild(o);
+  });
+
+  function match(v) {
+    v = (v || "").trim().toLowerCase();
+    var keys = Object.keys(DOOMQUIT_LINKS);
+    for (var i = 0; i < keys.length; i++) if (keys[i].toLowerCase() === v) return keys[i];
+    return null;
+  }
+
+  function update() {
+    var m = match(input.value);
+    btn.disabled = !m;
+    btn.textContent = m ? "Buy now: $17.99" : "Pick your phone to buy";
+    msg.textContent = (!m && input.value.trim().length > 2) ? "Choose a phone from the list." : "";
+  }
+
+  input.addEventListener("input", update);
+  input.addEventListener("change", update);
+  btn.addEventListener("click", function () {
+    var m = match(input.value);
+    if (!m) { msg.textContent = "Choose a phone from the list."; return; }
+    window.location.href = DOOMQUIT_LINKS[m];
+  });
+  update();
+})();
+</script>
+<!-- ===== end doomquit Buy section ===== -->
         <div class="waitlist">
-          <h3>Get notified when it's back</h3>
+          <h3>Don't see your phone listed?</h3>
           <p>
-            Enter your email and we'll let you know as soon as doomquit is
-            available.
+            Let us know your phone model and we'll add it to the list. We'll notify you when it's available.
           </p>
           <form class="wl" data-product="doomquit" novalidate>
             <div class="row">
@@ -83,7 +245,7 @@
                 placeholder="you@example.com"
                 aria-label="Email address"
                 required
-              /><button class="btn" type="submit">Join the waitlist</button>
+              /><button class="btn" type="submit">Send</button>
             </div>
             <p class="msg" role="status"></p>
           </form>
